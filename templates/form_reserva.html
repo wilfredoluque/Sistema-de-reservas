@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card mt-4">
+    <div class="card-header">
+        <h2>{{ 'Editar Reserva' if reserva else 'Nueva Reserva' }}</h2>
+    </div>
+    <div class="card-body">
+        <form action="" method="post">
+
+            <div class="mb-3">
+                <label for="id_usuario" class="form-label">Usuario</label>
+                <select name="id_usuario" class="form-select" required>
+                    <option value="" disabled selected>Seleccionar...</option>
+                    {% for u in usuarios %}
+                        <option value="{{ u.id }}" 
+                            {% if reserva and reserva.id_usuario == u.id %}selected{% endif %}>
+                            {{ u.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="id_servicio" class="form-label">Servicio</label>
+                <select name="id_servicio" class="form-select" required>
+                    <option value="" disabled selected>Seleccionar...</option>
+                    {% for s in servicios %}
+                        <option value="{{ s.id }}" 
+                            {% if reserva and reserva.id_servicio == s.id %}selected{% endif %}>
+                            {{ s.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="fecha" class="form-label">Fecha</label>
+                <input type="date" class="form-control" name="fecha" 
+                       value="{{ reserva.fecha if reserva else '' }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="hora" class="form-label">Hora</label>
+                <input type="time" class="form-control" name="hora" 
+                       value="{{ reserva.hora if reserva else '' }}" required>
+            </div>
+
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a href="{{ url_for('reservas') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

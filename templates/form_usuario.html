@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card mt-4">
+    <div class="card-header">
+        <h2>{{ 'Editar Usuario' if usuario else 'Nuevo Usuario' }}</h2>
+    </div>
+    <div class="card-body">
+        <form action="" method="post">
+            
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    name="nombre" 
+                    value="{{ usuario.nombre if usuario else '' }}" 
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input 
+                    type="email" 
+                    class="form-control" 
+                    name="email" 
+                    value="{{ usuario.email if usuario else '' }}" 
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label for="contrasena" class="form-label">Contraseña</label>
+                <input 
+                    type="password" 
+                    class="form-control" 
+                    name="contrasena" 
+                    value="" 
+                    {% if not usuario %}required{% endif %}
+                >
+            </div>
+
+            <div class="mb-3">
+                <label for="rol" class="form-label">Rol</label>
+                <select name="rol" class="form-select" required>
+                    <option value="" disabled selected>Seleccionar...</option>
+                    <option value="cliente" 
+                        {% if usuario and usuario.rol == 'cliente' %}selected{% endif %}>
+                        Cliente
+                    </option>
+                    <option value="admin" 
+                        {% if usuario and usuario.rol == 'admin' %}selected{% endif %}>
+                        Admin
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a href="{{ url_for('usuarios') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
